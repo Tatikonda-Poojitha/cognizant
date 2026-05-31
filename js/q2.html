@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Community Event Portal</title>
+</head>
+<body>
+
+    <h2 id="output"></h2>
+
+    <script>
+        // Using const
+        const eventName = "Music Fest";
+        const eventDate = "10 June 2026";
+
+        // Using let
+        let availableSeats = 50;
+
+        // Registration happens
+        availableSeats--;
+
+        // Display output on browser
+        document.getElementById("output").innerHTML =
+        `Event: ${eventName} <br>
+         Date: ${eventDate} <br>
+         Seats Left: ${availableSeats}`;
+    </script>
+
+</body>
+</html>

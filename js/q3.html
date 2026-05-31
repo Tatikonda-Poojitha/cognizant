@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Community Event Portal</title>
+</head>
+<body>
+
+    <h2>Available Events</h2>
+
+    <div id="events"></div>
+
+    <script>
+
+        const events = [
+            {
+                name: "Music Fest",
+                date: "2026-06-10",
+                seats: 20
+            },
+            {
+                name: "Tech Workshop",
+                date: "2025-01-10",
+                seats: 15
+            },
+            {
+                name: "Food Carnival",
+                date: "2026-07-05",
+                seats: 0
+            }
+        ];
+
+        const today = new Date();
+        let output = "";
+
+        // Loop through event list
+        events.forEach(event => {
+
+            let eventDate = new Date(event.date);
+
+            // Show only upcoming events with seats
+            if (eventDate > today && event.seats > 0) {
+
+                output += `
+                <p>
+                    Event: ${event.name} <br>
+                    Date: ${event.date} <br>
+                    Seats: ${event.seats}
+                </p>
+                `;
+            }
+            else {
+                output += `
+                <p>
+                    ${event.name} is unavailable
+                </p>
+                `;
+            }
+        });
+
+        document.getElementById("events").innerHTML = output;
+
+        // Registration with error handling
+        try {
+
+            let seats = 0;
+
+            if (seats <= 0) {
+                throw "No seats available";
+            }
+
+            seats--;
+
+        }
+        catch(error) {
+            console.log("Registration Error: " + error);
+        }
+
+    </script>
+
+</body>
+</html>

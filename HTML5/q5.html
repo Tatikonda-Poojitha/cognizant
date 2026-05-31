@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Feedback Form</title>
+
+    <style>
+        img {
+            width: 200px;
+            height: 120px;
+            transition: 0.3s;
+        }
+    </style>
+
+    <script>
+        // onblur validation
+        function validatePhone() {
+            let phone = document.getElementById("phone").value;
+
+            if (phone.length != 10 || isNaN(phone)) {
+                alert("Enter a valid 10-digit phone number");
+            }
+        }
+
+        // onchange event
+        function showFee() {
+            let event = document.getElementById("eventSelect").value;
+            let fee = "";
+
+            if (event == "Music Show") {
+                fee = "₹500";
+            }
+            else if (event == "Workshop") {
+                fee = "₹300";
+            }
+            else if (event == "Sports Event") {
+                fee = "₹200";
+            }
+
+            document.getElementById("fee").innerHTML = "Event Fee: " + fee;
+        }
+
+        // onclick event
+        function submitForm() {
+            alert("Feedback Submitted Successfully!");
+        }
+
+        // ondblclick event
+        function enlargeImage(img) {
+            img.style.width = "400px";
+            img.style.height = "250px";
+        }
+
+        // keyboard event
+        function countCharacters() {
+            let text = document.getElementById("feedback").value;
+            document.getElementById("count").innerHTML =
+                "Characters: " + text.length;
+        }
+    </script>
+</head>
+
+<body>
+
+    <h2>Event Feedback Form</h2>
+
+    <!-- Phone Validation -->
+    <label>Phone Number:</label>
+    <input type="text" id="phone" onblur="validatePhone()">
+
+    <br><br>
+
+    <!-- Dropdown -->
+    <label>Select Event:</label>
+    <select id="eventSelect" onchange="showFee()">
+        <option>Select</option>
+        <option>Music Show</option>
+        <option>Workshop</option>
+        <option>Sports Event</option>
+    </select>
+
+    <p id="fee"></p>
+
+    <!-- Double Click Image -->
+    <img src="https://th.bing.com/th/id/OIP.n9i58poxgddvxRMsU0HqQQHaFE?w=290&h=198&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+         alt="Event Image"
+         ondblclick="enlargeImage(this)">
+
+    <br><br>
+
+    <!-- Feedback -->
+    <textarea id="feedback"
+              rows="5"
+              cols="40"
+              onkeyup="countCharacters()"
+              placeholder="Enter feedback"></textarea>
+
+    <p id="count">Characters: 0</p>
+
+    <br>
+
+    <!-- Submit Button -->
+    <button onclick="submitForm()">
+        Submit
+    </button>
+
+</body>
+
+</html>
